@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Монгол Wordle — Өдөр бүр нэг монгол үг</title>
+  <meta name="description" content="Монгол үгсийн сангаар бүтээгдсэн өдөр тутмын таавар. 5 оролдлогоор 5 үсэгтэй монгол үгийг ол.">
+  <meta property="og:title" content="Монгол Wordle">
+  <meta property="og:description" content="Монгол үгсийн сангаар бүтээгдсэн өдөр тутмын таавар.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#F7F5F0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B0F14" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233B82F6'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='36' font-weight='800' fill='%23fff' text-anchor='middle'%3EҮ%3C/text%3E%3C/svg%3E">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <script>
+    // Theme + animation preference applied before first paint (no flash)
+    (function () {
+      var s = {};
+      try { s = JSON.parse(localStorage.getItem('mw-settings') || '{}'); } catch (e) {}
+      var t = s.theme;
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+      if (s.animations === false) document.documentElement.setAttribute('data-anim', 'off');
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="Монгол Wordle — нүүр хуудас">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="32" height="32" role="img" focusable="false">
+            <rect x="2" y="2" width="60" height="60" rx="15" class="mark-tile"/>
+            <circle cx="32" cy="22" r="6.5" class="mark-sun"/>
+            <path d="M22 34 a10 10 0 0 0 20 0 a13 6 0 0 1 -20 0 Z" class="mark-moon"/>
+            <rect x="20" y="44" width="24" height="4.5" rx="2.25" class="mark-bar"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="brandName">Монгол Wordle</span>
+          <span class="brand-tagline" data-i18n="tagline">Өдөр бүр нэг монгол үг</span>
+        </span>
+      </a>
+      <nav class="header-actions" aria-label="Үндсэн цэс">
+        <button class="icon-btn" id="btn-help" data-i18n-aria="help" aria-label="Хэрхэн тоглох вэ">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20Zm0-2a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm-1-5h2v2h-2v-2Zm2-1.65V14h-2v-1.5c0-.55.45-1 1-1 .83 0 1.5-.67 1.5-1.5S12.83 8.5 12 8.5s-1.5.67-1.5 1.5h-2a3.5 3.5 0 1 1 4.5 3.35Z"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-stats" data-i18n-aria="stats" aria-label="Статистик">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10h3.5v10H4Zm6.25 0V4h3.5v16h-3.5Zm6.25 0v-7H20v7h-3.5Z"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-settings" data-i18n-aria="settings" aria-label="Тохиргоо">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.95 22-.4-3.2q-.325-.125-.612-.3-.288-.175-.563-.375L5.375 19.35l-2.05-3.55 2.575-1.95Q5.875 13.675 5.875 13.5v-1q0-.175.025-.35L3.325 10.2l2.05-3.55 3 1.225q.275-.2.575-.375.3-.175.6-.3l.4-3.2h4.1l.4 3.2q.325.125.613.3.287.175.562.375l3-1.225 2.05 3.55-2.575 1.95q.025.175.025.35v1q0 .175-.05.35l2.575 1.95-2.05 3.55-2.95-1.225q-.275.2-.575.375-.3.175-.6.3l-.4 3.2Zm2.1-6.5q1.45 0 2.475-1.025Q15.55 13.45 15.55 12q0-1.45-1.025-2.475Q13.5 8.5 12.05 8.5q-1.475 0-2.488 1.025Q8.55 10.55 8.55 12q0 1.45 1.012 2.475Q10.575 15.5 12.05 15.5Z"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="game">
+
+    <!-- Today's daily event card -->
+    <section class="today-card" aria-label="Өнөөдрийн таавар">
+      <div class="today-ring">
+        <svg viewBox="0 0 44 44" aria-hidden="true">
+          <circle class="ring-track" cx="22" cy="22" r="19"/>
+          <circle class="ring-fill" id="ring-fill" cx="22" cy="22" r="19"/>
+        </svg>
+        <span class="today-ring-num">#<span id="today-num">0</span></span>
+      </div>
+      <div class="today-body">
+        <p class="today-label" data-i18n="todayLabel">Өнөөдрийн Wordle</p>
+        <p class="today-countdown" id="today-countdown">--:--:--</p>
+        <p class="today-sub" data-i18n="todaySub">Дараагийн үг хүртэл</p>
+      </div>
+    </section>
+
+    <div id="board" class="board" role="grid" aria-label="Таах тор — 5 оролдлого, 5 үсэг"></div>
+
+    <!-- Hint + compact stat dashboard -->
+    <div class="action-bar">
+      <button class="hint-btn" id="btn-hint" data-i18n-aria="hintAria" aria-label="Санамж авах">
+        <span class="hint-icon" aria-hidden="true">💡</span>
+        <span class="hint-count" id="hint-count">2</span>
+      </button>
+      <div class="stat-dash" aria-label="Миний статистик">
+        <div class="dash-card" id="dash-streak">
+          <span class="dash-icon flame" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 23q-3.35 0-5.675-2.288Q4 18.425 4 15.1q0-1.6.625-3.05.625-1.45 1.775-2.55L12 4l5.6 5.5q1.15 1.1 1.775 2.55Q20 13.5 20 15.1q0 3.325-2.325 5.612Q15.35 23 12 23Zm0-2q1.35 0 2.35-.85 1-.85 1-2.225 0-.65-.25-1.238-.25-.587-.75-1.062L12 13.3l-2.35 2.325q-.5.475-.75 1.075-.25.6-.25 1.225 0 1.375 1 2.225Q10.65 21 12 21Z"/></svg>
+          </span>
+          <span class="dash-body">
+            <span class="dash-num" id="dash-streak-num">0</span>
+            <span class="dash-label" data-i18n="streak">Streak</span>
+          </span>
+        </div>
+        <div class="dash-card">
+          <span class="dash-icon target" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 22q-2.075 0-3.9-.788-1.825-.787-3.175-2.137-1.35-1.35-2.137-3.175Q2 14.075 2 12t.788-3.9q.787-1.825 2.137-3.175 1.35-1.35 3.175-2.138Q9.925 2 12 2t3.9.787q1.825.788 3.175 2.138 1.35 1.35 2.138 3.175Q22 9.925 22 12t-.787 3.9q-.788 1.825-2.138 3.175-1.35 1.35-3.175 2.137Q14.075 22 12 22Zm0-2q3.35 0 5.675-2.325Q20 15.35 20 12q0-3.35-2.325-5.675Q15.35 4 12 4 8.65 4 6.325 6.325 4 8.65 4 12q0 3.35 2.325 5.675Q8.65 20 12 20Zm0-3q-2.075 0-3.537-1.463Q7 14.075 7 12t1.463-3.538Q9.925 7 12 7t3.538 1.462Q17 9.925 17 12q0 2.075-1.462 3.537Q14.075 17 12 17Zm0-3q.825 0 1.413-.588Q14 12.825 14 12q0-.825-.587-1.412Q12.825 10 12 10q-.825 0-1.412.588Q10 11.175 10 12q0 .825.588 1.412Q11.175 14 12 14Z"/></svg>
+          </span>
+          <span class="dash-body">
+            <span class="dash-num" id="dash-winrate">0%</span>
+            <span class="dash-label" data-i18n="winRate">Хожил</span>
+          </span>
+        </div>
+        <div class="dash-card">
+          <span class="dash-icon games" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M6 17q-2.075 0-3.537-1.463Q1 14.075 1 12t1.463-3.538Q3.925 7 6 7h12q2.075 0 3.538 1.462Q23 9.925 23 12q0 2.075-1.462 3.537Q20.075 17 18 17q-.95 0-1.788-.337Q15.375 16.325 14.7 15.7L13.4 14.4h-2.8L9.3 15.7q-.675.625-1.512.962Q6.95 17 6 17Zm.5-3.5 1.4-1.4 1.4 1.4.7-.7-1.4-1.4 1.4-1.4-.7-.7-1.4 1.4-1.4-1.4-.7.7 1.4 1.4-1.4 1.4Zm9.75.25q.4 0 .7-.3.3-.3.3-.7 0-.4-.3-.7-.3-.3-.7-.3-.4 0-.7.3-.3.3-.3.7 0 .4.3.7.3.3.7.3Zm2-3q.4 0 .7-.3.3-.3.3-.7 0-.4-.3-.7-.3-.3-.7-.3-.4 0-.7.3-.3.3-.3.7 0 .4.3.7.3.3.7.3Z"/></svg>
+          </span>
+          <span class="dash-body">
+            <span class="dash-num" id="dash-played">0</span>
+            <span class="dash-label" data-i18n="played">Тоглосон</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="kb-shell">
+      <p class="kb-caption">
+        <span class="kb-caption-dot" aria-hidden="true"></span>
+        <span data-i18n="kbCaption">Өнөөдрийн 23 үсэг — өдөр бүр өөрчлөгдөнө</span>
+      </p>
+      <div id="keyboard" class="keyboard" aria-label="Өнөөдрийн кирилл гар — 23 үсэг"></div>
+    </div>
+
+    <p class="brand-message" data-i18n="brandMessage">Монгол үгсийн сангаар бүтээгдсэн өдөр тутмын таавар.</p>
+    <p class="daily-fact" id="daily-fact"></p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo" aria-hidden="true">ᠮ</span>
+        <span data-i18n="brandName">Монгол Wordle</span>
+        <span>· #<span id="footer-gameno">0</span></span>
+      </div>
+      <nav class="footer-nav" aria-label="Хөлийн цэс">
+        <button class="footer-link" id="footer-help" data-i18n="helpNav">Заавар</button>
+        <button class="footer-link" id="footer-stats" data-i18n="statsNav">Статистик</button>
+        <button class="footer-link" id="footer-settings" data-i18n="settingsNav">Тохиргоо</button>
+      </nav>
+      <p class="footer-note" data-i18n="footerNote">Монгол хэлээ өдөр бүр нэг үгээр 🇲🇳</p>
+    </div>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="announcer" class="visually-hidden" aria-live="polite"></div>
+
+  <!-- ===== Help modal ===== -->
+  <div class="overlay" id="overlay-help" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
+    <div class="modal">
+      <button class="modal-close" data-close aria-label="Хаах">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 13.4-4.9 4.9-1.4-1.4 4.9-4.9-4.9-4.9 1.4-1.4 4.9 4.9 4.9-4.9 1.4 1.4-4.9 4.9 4.9 4.9-1.4 1.4-4.9-4.9Z"/></svg>
+      </button>
+      <h2 class="modal-title" id="help-title" data-i18n="helpTitle">Хэрхэн тоглох вэ</h2>
+      <p class="modal-lead" data-i18n-html="helpLead">Өдрийн 5 үсэгтэй монгол үгийг <strong>5 оролдлогоор</strong> тааж ол. Оролдлого бүрийн дараа нүднүүдийн өнгө хэр ойртсоныг чинь хэлж өгнө.</p>
+      <div class="help-examples">
+        <div class="help-example">
+          <div class="mini-row">
+            <span class="mini-tile demo-green">С</span><span class="mini-tile">А</span><span class="mini-tile">Л</span><span class="mini-tile">Х</span><span class="mini-tile">И</span>
+          </div>
+          <p data-i18n-html="helpGreen"><strong>С</strong> — үгэнд бий, байрлал нь зөв</p>
+        </div>
+        <div class="help-example">
+          <div class="mini-row">
+            <span class="mini-tile">Б</span><span class="mini-tile demo-gold">О</span><span class="mini-tile">Р</span><span class="mini-tile">О</span><span class="mini-tile">О</span>
+          </div>
+          <p data-i18n-html="helpGold"><strong>О</strong> — үгэнд бий, гэхдээ өөр байранд</p>
+        </div>
+        <div class="help-example">
+          <div class="mini-row">
+            <span class="mini-tile">Ш</span><span class="mini-tile">И</span><span class="mini-tile demo-absent">Р</span><span class="mini-tile">Э</span><span class="mini-tile">Э</span>
+          </div>
+          <p data-i18n-html="helpAbsent"><strong>Р</strong> — үгэнд огт байхгүй</p>
+        </div>
+      </div>
+      <div class="help-mechanic">
+        <h3 class="help-mechanic-title"><span aria-hidden="true">⌨</span> <span data-i18n="helpKbTitle">Өдрийн гар</span></h3>
+        <p data-i18n-html="helpKbBody">Өнөөдрийн үгнээс хамаарч товчлуурууд өдөр бүр өөрчлөгдөнө. Гар дээр үргэлж <strong>яг 23 үсэг</strong> байх ба өнөөдрийн үгийг таахад шаардлагатай бүх үсэг заавал багтсан байдаг.</p>
+        <p class="help-mechanic-note" data-i18n="helpKbNote">Аль үсэг нь хариулт болох нь эхэндээ мэдэгдэхгүй — өөрөө нээ.</p>
+      </div>
+      <div class="help-mechanic">
+        <h3 class="help-mechanic-title"><span aria-hidden="true">💡</span> <span data-i18n="helpHintTitle">Санамж</span></h3>
+        <p data-i18n-html="helpHintBody">Өдөрт <strong>2 санамж</strong> авах боломжтой. Санамж нэг үсгийг үгэнд байхгүй гэж хасах эсвэл нэг үсгийн байрлалыг хэлж өгнө. Санамж хэрэглэсэн бол үр дүнд чинь 💡 тэмдэг гарна.</p>
+      </div>
+      <p class="modal-footnote" data-i18n="helpFootnote">Шинэ үг өдөр бүр шөнө 00:00 цагт гарна. Бүх тоглогч нэг өдөр ижил үг, ижил гартай тоглоно.</p>
+    </div>
+  </div>
+
+  <!-- ===== Stats modal ===== -->
+  <div class="overlay" id="overlay-stats" role="dialog" aria-modal="true" aria-labelledby="stats-title" hidden>
+    <div class="modal">
+      <button class="modal-close" data-close aria-label="Хаах">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 13.4-4.9 4.9-1.4-1.4 4.9-4.9-4.9-4.9 1.4-1.4 4.9 4.9 4.9-4.9 1.4 1.4-4.9 4.9 4.9 4.9-1.4 1.4-4.9-4.9Z"/></svg>
+      </button>
+      <h2 class="modal-title" id="stats-title" data-i18n="statsTitle">Статистик</h2>
+      <div class="stat-grid" id="stat-grid"></div>
+      <h3 class="section-title" data-i18n="distTitle">Таалтын тархалт</h3>
+      <div class="dist" id="dist"></div>
+      <h3 class="section-title" data-i18n="historyTitle">Сүүлийн тоглолтууд</h3>
+      <div class="history" id="history"></div>
+    </div>
+  </div>
+
+  <!-- ===== Settings modal ===== -->
+  <div class="overlay" id="overlay-settings" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+    <div class="modal">
+      <button class="modal-close" data-close aria-label="Хаах">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 13.4-4.9 4.9-1.4-1.4 4.9-4.9-4.9-4.9 1.4-1.4 4.9 4.9 4.9-4.9 1.4 1.4-4.9 4.9 4.9 4.9-1.4 1.4-4.9-4.9Z"/></svg>
+      </button>
+      <h2 class="modal-title" id="settings-title" data-i18n="settingsTitle">Тохиргоо</h2>
+
+      <div class="setting-row">
+        <span class="setting-text">
+          <span class="setting-name" data-i18n="setTheme">Харагдац</span>
+          <span class="setting-desc" data-i18n="setThemeDesc">Гэрэлтэй эсвэл харанхуй горим</span>
+        </span>
+        <span class="segmented" role="group" aria-labelledby="settings-title">
+          <button class="seg-btn" data-theme-choice="light" data-i18n="themeLight">Гэрэлтэй</button>
+          <button class="seg-btn" data-theme-choice="dark" data-i18n="themeDark">Харанхуй</button>
+        </span>
+      </div>
+
+      <div class="setting-row">
+        <span class="setting-text">
+          <span class="setting-name" data-i18n="setLang">Хэл / Language</span>
+          <span class="setting-desc" data-i18n="setLangDesc">Интерфейсийн хэл</span>
+        </span>
+        <span class="segmented" role="group">
+          <button class="seg-btn" data-lang-choice="mn">МН</button>
+          <button class="seg-btn" data-lang-choice="en">EN</button>
+        </span>
+      </div>
+
+      <div class="setting-row">
+        <span class="setting-text">
+          <span class="setting-name" data-i18n="setSound">Дуу</span>
+          <span class="setting-desc" data-i18n="setSoundDesc">Товч дарах, илчлэх үеийн зөөлөн дуу</span>
+        </span>
+        <button class="switch" id="set-sound" role="switch" aria-checked="false" data-i18n-aria="setSound" aria-label="Дуу"></button>
+      </div>
+
+      <div class="setting-row">
+        <span class="setting-text">
+          <span class="setting-name" data-i18n="setAnim">Хөдөлгөөн</span>
+          <span class="setting-desc" data-i18n="setAnimDesc">Animation-ыг унтраах боломжтой</span>
+        </span>
+        <button class="switch" id="set-anim" role="switch" aria-checked="true" data-i18n-aria="setAnim" aria-label="Хөдөлгөөн"></button>
+      </div>
+
+      <div class="setting-row">
+        <span class="setting-text">
+          <span class="setting-name" data-i18n="setHard">Хатуу горим</span>
+          <span class="setting-desc" data-i18n="setHardDesc">Илчлэгдсэн үсгийг дараагийн таалтад заавал ашиглана</span>
+        </span>
+        <button class="switch" id="set-hard" role="switch" aria-checked="false" data-i18n-aria="setHard" aria-label="Хатуу горим"></button>
+      </div>
+
+      <div class="setting-row">
+        <span class="setting-text">
+          <span class="setting-name" data-i18n="setRemind">Өдрийн сануулга</span>
+          <span class="setting-desc" id="remind-desc" data-i18n="setRemindDesc">Шинэ үг гарахад хөтчийн мэдэгдэл илгээнэ</span>
+        </span>
+        <button class="switch" id="set-remind" role="switch" aria-checked="false" data-i18n-aria="setRemind" aria-label="Өдрийн сануулга"></button>
+      </div>
+
+      <p class="modal-footnote" data-i18n="setFootnote">Тохиргоо энэ төхөөрөмж дээр хадгалагдана.</p>
+    </div>
+  </div>
+
+  <!-- ===== End-of-game modal ===== -->
+  <div class="overlay" id="overlay-end" role="dialog" aria-modal="true" aria-labelledby="end-title" hidden>
+    <div class="modal modal-end">
+      <button class="modal-close" data-close aria-label="Хаах">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 13.4-4.9 4.9-1.4-1.4 4.9-4.9-4.9-4.9 1.4-1.4 4.9 4.9 4.9-4.9 1.4 1.4-4.9 4.9 4.9 4.9-1.4 1.4-4.9-4.9Z"/></svg>
+      </button>
+      <div class="end-emoji" id="end-emoji" aria-hidden="true"></div>
+      <h2 class="modal-title" id="end-title"></h2>
+
+      <div class="end-word">
+        <p class="end-word-label" data-i18n="todaysWord">Өнөөдрийн үг</p>
+        <div class="answer-chip" id="end-answer"></div>
+        <span class="end-meaning-label" id="end-meaning-label" data-i18n="wordMeaning">Үгийн тайлбар</span>
+        <p class="end-meaning" id="end-meaning"></p>
+      </div>
+
+      <div class="share-card">
+        <p class="share-head" id="share-head">Монгол Wordle #0</p>
+        <p class="share-score" id="share-score">0/5</p>
+        <div class="share-grid" id="share-grid"></div>
+        <p class="share-streak" id="share-streak"></p>
+      </div>
+
+      <div class="stat-grid" id="end-stats"></div>
+      <p class="end-countdown-label" data-i18n="todaySub">Дараагийн үг хүртэл</p>
+      <div class="end-countdown" id="end-countdown">--:--:--</div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btn-share">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 22a3 3 0 0 1-3-3c0-.2.02-.4.07-.6L8.3 14.5a3 3 0 1 1 0-5l6.77-3.9A3 3 0 1 1 18 8c-.6 0-1.14-.17-1.6-.47L9.63 11.4a3.04 3.04 0 0 1 0 1.2l6.77 3.87A3 3 0 1 1 18 22Z"/></svg>
+          <span id="share-btn-label" data-i18n="copyResult">Үр дүн хуулах</span>
+        </button>
+        <button class="btn" id="btn-end-stats" data-i18n="statsNav">Статистик</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
